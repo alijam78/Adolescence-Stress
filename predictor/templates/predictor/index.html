@@ -1,0 +1,224 @@
+
+{% extends "predictor/base.html" %}
+
+{% block title %}Home | MindWell{% endblock %}
+
+{% block content %}
+
+<style>
+    .hero {
+        background: linear-gradient(120deg, #105447, #218775);
+        border-radius: 20px;
+        padding: 55px 45px;
+        color: white;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        align-items: center;
+        gap: 30px;
+        overflow: hidden;
+    }
+
+    .hero-tag {
+        display: inline-block;
+        background: rgba(255,255,255,0.15);
+        padding: 7px 13px;
+        border-radius: 30px;
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 4vw, 45px);
+        line-height: 1.2;
+        margin-bottom: 18px;
+        max-width: 550px;
+    }
+
+    .hero p {
+        color: #e1f2ed;
+        font-size: 15px;
+        max-width: 510px;
+        margin-bottom: 27px;
+        line-height: 1.9;
+    }
+
+    .hero-btn {
+        display: inline-block;
+        background: white;
+        color: #176b5b;
+        padding: 13px 23px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .hero-btn:hover {
+        background: #eaf5f2;
+        transform: translateY(-2px);
+    }
+
+    .hero-visual {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .wellness-circle {
+        width: 230px;
+        height: 230px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 95px;
+        box-shadow: 0 0 0 25px rgba(255,255,255,0.04);
+    }
+
+    .section-heading {
+        margin: 42px 0 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+        margin-bottom: 6px;
+    }
+
+    .section-heading p {
+        color: #718096;
+        font-size: 14px;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 24px;
+        border: 1px solid #e5ebef;
+        border-radius: 13px;
+        transition: 0.2s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(31,55,70,0.07);
+    }
+
+    .feature-icon {
+        width: 46px;
+        height: 46px;
+        background: #eaf5f2;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        margin-bottom: 17px;
+    }
+
+    .feature-card h3 {
+        font-size: 15px;
+        margin-bottom: 9px;
+    }
+
+    .feature-card p {
+        color: #718096;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .notice {
+        margin-top: 30px;
+        padding: 20px;
+        background: #fff9e9;
+        border: 1px solid #f4e6bc;
+        border-radius: 12px;
+        color: #765c20;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    @media(max-width: 750px) {
+        .hero {
+            grid-template-columns: 1fr;
+            padding: 35px 25px;
+        }
+
+        .hero-visual {
+            display: none;
+        }
+
+        .feature-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="hero">
+
+    <div>
+        <span class="hero-tag">ADOLESCENT WELLNESS PLATFORM</span>
+
+        <h1>Understand Your Stress. Take a Step Toward Wellbeing.</h1>
+
+        <p>
+            Explore your stress levels through a simple questionnaire
+            designed to encourage awareness of everyday challenges
+            affecting adolescents.
+        </p>
+
+        <a href="/questionnaire/" class="hero-btn">
+            Start Your Assessment &nbsp; →
+        </a>
+    </div>
+
+    <div class="hero-visual">
+        <div class="wellness-circle">☘</div>
+    </div>
+
+</section>
+
+<section class="section-heading">
+    <h2>What You Can Do</h2>
+    <p>Simple tools to help you explore and understand your wellbeing.</p>
+</section>
+
+<section class="feature-grid">
+
+    <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Stress Assessment</h3>
+        <p>
+            Answer ten simple questions about your everyday experiences
+            and feelings.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>View Your Results</h3>
+        <p>
+            Receive an illustrative stress score and category based
+            on your questionnaire responses.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">📁</div>
+        <h3>Assessment History</h3>
+        <p>
+            Review previously saved assessment records within the
+            application.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

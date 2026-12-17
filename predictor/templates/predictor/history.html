@@ -1,0 +1,487 @@
+
+{% extends "predictor/base.html" %}
+
+{% block title %}Assessment History | MindWell{% endblock %}
+
+{% block content %}
+
+<style>
+    .history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .history-tag {
+        display: inline-block;
+        background: #eaf5f2;
+        color: #176b5b;
+        padding: 6px 13px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .history-header h1 {
+        font-size: 28px;
+        margin-bottom: 5px;
+    }
+
+    .history-header p {
+        color: #718096;
+        font-size: 13px;
+    }
+
+    .history-summary {
+        background: white;
+        border: 1px solid #e5ebef;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 23px;
+    }
+
+    .history-summary span {
+        color: #718096;
+        font-size: 12px;
+    }
+
+    .history-summary strong {
+        display: block;
+        font-size: 25px;
+        color: #26364a;
+    }
+
+    .history-card {
+        background: white;
+        border: 1px solid #e5ebef;
+        border-radius: 14px;
+        padding: 23px;
+        box-shadow: 0 4px 15px rgba(31,55,70,0.04);
+    }
+
+    .history-card h3 {
+        font-size: 16px;
+        margin-bottom: 17px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 850px;
+    }
+
+    .history-table th {
+        background: #f5f8fa;
+        color: #718096;
+        text-transform: uppercase;
+        font-size: 10px;
+        padding: 15px 13px;
+        border-bottom: 1px solid #e5ebef;
+        text-align: left;
+    }
+
+    .history-table td {
+        padding: 15px 13px;
+        color: #526174;
+        font-size: 12px;
+        border-bottom: 1px solid #edf1f3;
+    }
+
+    .participant-name {
+        color: #26364a;
+        font-weight: 700;
+    }
+
+    .score-value {
+        color: #176b5b;
+        font-weight: 700;
+    }
+
+    .level-label {
+        display: inline-block;
+        background: #eaf5f2;
+        color: #176b5b;
+        border-radius: 20px;
+        padding: 5px 10px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .view-record-btn {
+        background: #176b5b;
+        color: white;
+        border: none;
+        padding: 8px 13px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .view-record-btn:hover {
+        background: #105345;
+    }
+
+    .empty-history {
+        text-align: center;
+        padding: 45px 15px;
+    }
+
+    .empty-history p {
+        color: #718096;
+        font-size: 13px;
+        margin: 10px 0 20px;
+    }
+
+    /* Modal */
+    .record-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(15, 23, 42, 0.65);
+        padding: 20px;
+        overflow-y: auto;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .record-modal.active {
+        display: flex;
+    }
+
+    .modal-content {
+        background: #ffffff;
+        width: 100%;
+        max-width: 700px;
+        max-height: 90vh;
+        overflow-y: auto;
+        border-radius: 15px;
+        padding: 25px;
+        position: relative;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e5ebef;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+        color: #26364a;
+        font-size: 21px;
+    }
+
+    .modal-close {
+        border: none;
+        background: #f1f5f9;
+        color: #334155;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    .detail-section {
+        margin-bottom: 22px;
+    }
+
+    .detail-section h3 {
+        color: #176b5b;
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .detail-item {
+        background: #f7fafb;
+        border: 1px solid #edf1f3;
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+    .detail-item span {
+        display: block;
+        color: #718096;
+        font-size: 11px;
+        margin-bottom: 5px;
+    }
+
+    .detail-item strong {
+        color: #26364a;
+        font-size: 13px;
+    }
+
+    .answer-list {
+        display: grid;
+        gap: 10px;
+    }
+
+    .answer-item {
+        background: #f7fafb;
+        border: 1px solid #edf1f3;
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+    .answer-item p {
+        color: #526174;
+        font-size: 12px;
+        margin-bottom: 7px;
+    }
+
+    .answer-item strong {
+        color: #176b5b;
+        font-size: 12px;
+    }
+
+    .modal-result {
+        background: #eaf5f2;
+        border-radius: 10px;
+        padding: 16px;
+    }
+
+    .modal-result p {
+        color: #176b5b;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .modal-result strong {
+        color: #105345;
+        font-size: 18px;
+    }
+
+    @media(max-width: 600px) {
+        .history-header h1 {
+            font-size: 23px;
+        }
+
+        .history-card {
+            padding: 14px;
+        }
+
+        .modal-content {
+            padding: 18px;
+        }
+
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="history-header">
+    <div>
+        <span class="history-tag">RECORD MANAGEMENT</span>
+        <h1>Assessment History</h1>
+        <p>Review previously saved assessment records.</p>
+    </div>
+
+    <a href="{% url 'questionnaire' %}" class="btn">
+        + New Assessment
+    </a>
+</div>
+
+<div class="history-summary">
+    <span>Total Assessment Records</span>
+    <strong>{{ total_records }}</strong>
+</div>
+
+<div class="history-card">
+
+    <h3>Previous Assessment Records</h3>
+
+    {% if records %}
+
+    <div class="table-wrapper">
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>Participant</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Score</th>
+                    <th>Stress Level</th>
+                    <th>Assessment Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td class="participant-name">{{ r.name }}</td>
+                    <td>{{ r.age }} years</td>
+                    <td>{{ r.gender_display }}</td>
+
+                    <td>
+                        <span class="score-value">{{ r.score }}/30</span>
+                    </td>
+
+                    <td>
+                        <span class="level-label">{{ r.level }}</span>
+                    </td>
+
+                    <td>{{ r.created_at|date:"M d, Y - h:i A" }}</td>
+
+                    <td>
+                        <button
+                            type="button"
+                            class="view-record-btn"
+                            onclick="openRecord('record-{{ r.id }}')">
+                            View Record
+                        </button>
+                    </td>
+                </tr>
+
+                <template id="record-{{ r.id }}">
+                    <div class="detail-section">
+                        <h3>Participant Information</h3>
+
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span>Full Name</span>
+                                <strong>{{ r.name }}</strong>
+                            </div>
+
+                            <div class="detail-item">
+                                <span>Age</span>
+                                <strong>{{ r.age }} years</strong>
+                            </div>
+
+                            <div class="detail-item">
+                                <span>Gender</span>
+                                <strong>{{ r.gender_display }}</strong>
+                            </div>
+
+                            <div class="detail-item">
+                                <span>Assessment Date</span>
+                                <strong>{{ r.created_at|date:"M d, Y - h:i A" }}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Questionnaire Responses</h3>
+
+                        <div class="answer-list">
+                            {% for answer in r.answer_details %}
+                            <div class="answer-item">
+                                <p>{{ forloop.counter }}. {{ answer.question }}</p>
+                                <strong>{{ answer.answer }}</strong>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Assessment Result</h3>
+
+                        <div class="modal-result">
+                            <p>Total Score: {{ r.score }}/30</p>
+                            <strong>{{ r.level }}</strong>
+                        </div>
+                    </div>
+                </template>
+
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="empty-history">
+        <h3>No Assessment Records Yet</h3>
+
+        <p>
+            Completed assessments will appear here.
+            Start your first assessment to create a record.
+        </p>
+
+        <a href="{% url 'questionnaire' %}" class="btn">
+            Start Assessment
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+<!-- Record Details Modal -->
+<div class="record-modal" id="recordModal" onclick="closeRecord(event)">
+
+    <div class="modal-content" onclick="event.stopPropagation()">
+
+        <div class="modal-header">
+            <h2>Assessment Record</h2>
+
+            <button type="button"
+                    class="modal-close"
+                    onclick="hideRecord()">
+                &times;
+            </button>
+        </div>
+
+        <div id="recordDetails"></div>
+
+    </div>
+</div>
+
+<script>
+    function openRecord(recordId) {
+        const template = document.getElementById(recordId);
+
+        if (!template) {
+            return;
+        }
+
+        document.getElementById("recordDetails").innerHTML =
+            template.innerHTML;
+
+        document.getElementById("recordModal").classList.add("active");
+
+        document.body.style.overflow = "hidden";
+    }
+
+    function hideRecord() {
+        document.getElementById("recordModal").classList.remove("active");
+
+        document.body.style.overflow = "";
+    }
+
+    function closeRecord(event) {
+        if (event.target.id === "recordModal") {
+            hideRecord();
+        }
+    }
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            hideRecord();
+        }
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,233 @@
+
+{% extends "predictor/base.html" %}
+
+{% block title %}Stress Assessment | MindWell{% endblock %}
+
+{% block content %}
+
+<style>
+    .assessment-header {
+        margin-bottom: 28px;
+    }
+
+    .assessment-tag {
+        display: inline-block;
+        background: #eaf5f2;
+        color: #176b5b;
+        padding: 6px 13px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-bottom: 13px;
+    }
+
+    .assessment-header h1 {
+        font-size: 30px;
+        margin-bottom: 8px;
+        color: #26364a;
+    }
+
+    .assessment-header p {
+        color: #718096;
+        font-size: 14px;
+    }
+
+    .assessment-info {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        background: #eaf5f2;
+        border: 1px solid #d6ebe5;
+        padding: 17px 20px;
+        border-radius: 11px;
+        margin-bottom: 25px;
+        color: #176b5b;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .assessment-form {
+        background: white;
+        border: 1px solid #e5ebef;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(31,55,70,0.04);
+    }
+
+    .assessment-form p {
+        margin-bottom: 23px;
+    }
+
+    .assessment-form label {
+        display: block;
+        color: #26364a;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .assessment-form input[type="text"],
+    .assessment-form input[type="number"],
+    .assessment-form select {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #dce4e9;
+        border-radius: 8px;
+        background: #fff;
+        font-family: inherit;
+        font-size: 14px;
+        color: #26364a;
+    }
+
+    .assessment-form input:focus,
+    .assessment-form select:focus {
+        border-color: #176b5b;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(23,107,91,0.09);
+    }
+
+    .assessment-form ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .assessment-form ul li {
+        border: 1px solid #e5ebef;
+        border-radius: 8px;
+        padding: 12px;
+        background: #fafcfc;
+    }
+
+    .assessment-form ul li label {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .assessment-form input[type="radio"] {
+        width: 17px;
+        height: 17px;
+        accent-color: #176b5b;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .assessment-form .helptext {
+        display: block;
+        color: #718096;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .assessment-form .errorlist {
+        color: #c0392b;
+        font-size: 12px;
+        margin: 5px 0;
+    }
+
+    .form-divider {
+        border: none;
+        border-top: 1px solid #e5ebef;
+        margin: 25px 0;
+    }
+
+    .form-section-title {
+        font-size: 17px;
+        margin-bottom: 20px;
+        color: #176b5b;
+    }
+
+    .submit-area {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #e5ebef;
+    }
+
+    .submit-btn {
+        width: 100%;
+        background: #176b5b;
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+        background: #105447;
+        transform: translateY(-2px);
+    }
+
+    .privacy-note {
+        text-align: center;
+        color: #718096;
+        font-size: 12px;
+        margin-top: 18px;
+        line-height: 1.7;
+    }
+
+    @media(max-width: 600px) {
+        .assessment-form {
+            padding: 20px 15px;
+        }
+
+        .assessment-header h1 {
+            font-size: 25px;
+        }
+
+        .assessment-form ul {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="assessment-header">
+    <span class="assessment-tag">WELLNESS ASSESSMENT</span>
+
+    <h1>Stress Questionnaire</h1>
+
+    <p>
+        Take a moment to answer the following questions honestly.
+        There are no right or wrong answers.
+    </p>
+</div>
+
+<div class="assessment-info">
+    <span>📋 10 Questions</span>
+    <span>⏱ Simple Assessment</span>
+    <span>✓ Multiple Choice</span>
+</div>
+
+<div class="assessment-form">
+
+    <h3 class="form-section-title">Your Information & Responses</h3>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="submit-area">
+            <button class="submit-btn" type="submit">
+                Submit Assessment &nbsp; →
+            </button>
+
+            
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
